@@ -1,23 +1,43 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
 
 function App() {
+
+  const [mensajes, setMensajes] = useState([]);
+  const [texto, setTexto] = useState("");
+
+  useEffect(() => {
+    console.log("Chat iniciado");
+  }, []);
+
+  const enviarMensaje = () => {
+    if (texto === "") return;
+
+    setMensajes([...mensajes, texto]);
+    setTexto("");
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: "20px" }}>
+      <h1>Chat básico</h1>
+
+      <div style={{
+        border: "1px solid black",
+        height: "200px",
+        marginBottom: "10px",
+        padding: "10px"
+      }}>
+        {mensajes.map((msg, index) => (
+          <p key={index}>{msg}</p>
+        ))}
+      </div>
+
+      <input
+        type="text"
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+      />
+
+      <button onClick={enviarMensaje}>Enviar</button>
     </div>
   );
 }
